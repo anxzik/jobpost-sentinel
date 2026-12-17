@@ -1,0 +1,35 @@
+# Runs on the GitHub mirror so the public repository shows a build status.
+# GitLab CI (.gitlab-ci.yml) is the authoritative pipeline.
+name: ci
+
+on:
+  push:
+    branches: [main]
+    tags: ["v*"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python: ["3.10", "3.13"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+          cache: pip
+      - run: pip install -e '.[dev]'
+      - run: black --check src tests tools
+      - run: flake8 src tests tools
+      - run: pylint src/jobpost_sentinel
+      - run: pytest --cov
+      - run: bandit -c pyproject.toml -r src tools
+      - run: python tools/gen_docs.py --check
+      - run: python tools/check_traceability.py
+      - run: python tools/check_links.py
+      - run: python tools/docs_freshness.py

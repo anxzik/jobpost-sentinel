@@ -1,50 +1,92 @@
-# [PROJECT_NAME] Constitution
-<!-- Example: Spec Constitution, TaskFlow Constitution, etc. -->
+<!--
+Sync Impact Report
+- Version change: (template) -> 1.0.0
+- Added principles: I-VII (all new)
+- Added sections: Legal & Data-Handling Constraints, Development Workflow & Quality Gates, Governance
+- Templates requiring updates: none (plan-template "Constitution Check" reads gates from this file) ✅
+- Follow-up TODOs: none
+-->
+
+# JobPost Sentinel Constitution
 
 ## Core Principles
 
-### [PRINCIPLE_1_NAME]
-<!-- Example: I. Library-First -->
-[PRINCIPLE_1_DESCRIPTION]
-<!-- Example: Every feature starts as a standalone library; Libraries must be self-contained, independently testable, documented; Clear purpose required - no organizational-only libraries -->
+### I. Evidence Before Accusation (NON-NEGOTIABLE)
 
-### [PRINCIPLE_2_NAME]
-<!-- Example: II. CLI Interface -->
-[PRINCIPLE_2_DESCRIPTION]
-<!-- Example: Every library exposes functionality via CLI; Text in/out protocol: stdin/args → stdout, errors → stderr; Support JSON + human-readable formats -->
+Every score the tool produces MUST be traceable to specific, cited evidence.
+A report never states that a person or company *is* a scammer; it states which
+fraud indicators were observed, where each observation came from (URL or data
+source plus retrieval time), and how much each one moved the score. A finding
+without a source MUST NOT contribute to the score.
 
-### [PRINCIPLE_3_NAME]
-<!-- Example: III. Test-First (NON-NEGOTIABLE) -->
-[PRINCIPLE_3_DESCRIPTION]
-<!-- Example: TDD mandatory: Tests written → User approved → Tests fail → Then implement; Red-Green-Refactor cycle strictly enforced -->
+### II. Lawful and Polite Collection
 
-### [PRINCIPLE_4_NAME]
-<!-- Example: IV. Integration Testing -->
-[PRINCIPLE_4_DESCRIPTION]
-<!-- Example: Focus areas requiring integration tests: New library contract tests, Contract changes, Inter-service communication, Shared schemas -->
+Collection MUST respect `robots.txt`, honour rate limits, identify itself with a
+truthful User-Agent, and never bypass logins, CAPTCHAs, paywalls or other access
+controls. Only publicly available information may be used. When a site's
+`robots.txt` disallows a path, the tool MUST refuse and tell the operator why,
+rather than work around it.
 
-### [PRINCIPLE_5_NAME]
-<!-- Example: V. Observability, VI. Versioning & Breaking Changes, VII. Simplicity -->
-[PRINCIPLE_5_DESCRIPTION]
-<!-- Example: Text I/O ensures debuggability; Structured logging required; Or: MAJOR.MINOR.BUILD format; Or: Start simple, YAGNI principles -->
+### III. Human in the Loop
 
-## [SECTION_2_NAME]
-<!-- Example: Additional Constraints, Security Requirements, Performance Standards, etc. -->
+The tool produces reports for a human analyst to review. It MUST NOT submit
+reports to Indeed (or anyone else) automatically. Submission is a deliberate,
+manual act by a person who has read the report.
 
-[SECTION_2_CONTENT]
-<!-- Example: Technology stack requirements, compliance standards, deployment policies, etc. -->
+### IV. Explainable, Deterministic Scoring
 
-## [SECTION_3_NAME]
-<!-- Example: Development Workflow, Review Process, Quality Gates, etc. -->
+The 0–100 score MUST be computed by a documented, deterministic model whose
+weights live in one registry in the code. The same input and the same OSINT
+answers MUST give the same score. Every report includes the top contributing
+indicators and a plain-language explanation of how the score was reached.
 
-[SECTION_3_CONTENT]
-<!-- Example: Code review requirements, testing gates, deployment approval process, etc. -->
+### V. Test-First, Offline-Testable
+
+New behaviour starts with a failing test. The full test suite MUST run without
+network access (network calls are injected and mocked). Every functional
+requirement in a spec MUST be referenced by at least one test (`FR-xxx` in the
+test's docstring); CI enforces this.
+
+### VI. Documentation Is Code
+
+Docs live in the repository, are reviewed in the same merge request as the code,
+and are checked by CI: generated reference pages must match the code, every
+wiki page carries an owner and a review date that CI enforces, and code changes
+without a matching docs or changelog change fail the pipeline unless explicitly
+waived.
+
+### VII. Simplicity and Minimal Dependencies
+
+Prefer the Python standard library. Each third-party dependency must justify
+itself in `research.md`. Optional OSINT providers that need API keys are
+disabled unless a key is configured, and the tool still works without them.
+
+## Legal & Data-Handling Constraints
+
+- No personal data beyond what appears in the public posting is collected.
+- Reports MUST include the disclaimer that scores are indicators, not findings
+  of fact, and that the subject may be legitimate.
+- API keys come only from environment variables; they are never written to
+  reports, logs or the repository.
+- Cached responses are stored locally and can be purged with one command.
+
+## Development Workflow & Quality Gates
+
+Work follows the Spec Kit flow: `constitution → specify → clarify → plan →
+tasks → analyze → implement → converge`. Each feature lives in
+`specs/NNN-short-name/` on a branch of the same name.
+
+A merge request may merge only when all of these pass in CI:
+black, flake8, pylint (score ≥ 9.0), pytest with coverage ≥ 85 %, bandit,
+pip-audit, requirement traceability, generated-docs drift check, docs freshness
+check and docs-impact check.
 
 ## Governance
-<!-- Example: Constitution supersedes all other practices; Amendments require documentation, approval, migration plan -->
 
-[GOVERNANCE_RULES]
-<!-- Example: All PRs/reviews must verify compliance; Complexity must be justified; Use [GUIDANCE_FILE] for runtime development guidance -->
+This constitution supersedes other practice documents. Amendments are made by
+merge request that updates this file, bumps the version (MAJOR for removed or
+redefined principles, MINOR for new principles or sections, PATCH for wording)
+and updates the Sync Impact Report. Reviewers MUST check new work against the
+principles above.
 
-**Version**: [CONSTITUTION_VERSION] | **Ratified**: [RATIFICATION_DATE] | **Last Amended**: [LAST_AMENDED_DATE]
-<!-- Example: Version: 2.1.1 | Ratified: 2025-06-13 | Last Amended: 2025-07-16 -->
+**Version**: 1.0.0 | **Ratified**: 2026-12-17 | **Last Amended**: 2026-12-17

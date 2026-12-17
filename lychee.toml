@@ -1,0 +1,11 @@
+# External link checking (scheduled pipeline). Internal links: tools/check_links.py
+max_retries = 2
+timeout = 20
+accept = ["200..=299", "403", "429"]
+exclude = [
+  "^https?://(www\\.)?indeed\\.",   # bot-protected; checked by humans in reviews
+  "REPLACE_ME",
+  "\\.example(/|$)",
+  "^https?://localhost",
+]
+exclude_path = [".venv", ".specify"]

@@ -1,0 +1,100 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://git.architsec.com/Anxzik/jobpost-sentinel/-/raw/main/specs/001-job-fraud-detection/contracts/report.schema.json",
+  "title": "JobPost Sentinel report",
+  "description": "Contract for report.json (FR-007). Breaking changes require a new schema_version.",
+  "type": "object",
+  "required": ["schema_version", "tool", "model_version", "generated_at", "score", "band", "confidence",
+               "explanation", "posting", "findings", "contributions", "osint", "methodology", "disclaimer"],
+  "additionalProperties": false,
+  "$defs": {
+    "source": {
+      "type": "object",
+      "required": ["label", "url", "retrieved_at"],
+      "additionalProperties": false,
+      "properties": {
+        "label": {"type": "string", "minLength": 1},
+        "url": {"type": "string", "minLength": 1},
+        "retrieved_at": {"type": "string", "minLength": 1}
+      }
+    }
+  },
+  "properties": {
+    "schema_version": {"const": "1.0"},
+    "tool": {
+      "type": "object",
+      "required": ["name", "version"],
+      "properties": {"name": {"const": "jobpost-sentinel"}, "version": {"type": "string"}}
+    },
+    "model_version": {"type": "string"},
+    "generated_at": {"type": "string"},
+    "score": {"type": "integer", "minimum": 0, "maximum": 100},
+    "band": {"enum": ["Very unlikely", "Unlikely", "Uncertain", "Likely", "Very likely"]},
+    "confidence": {"type": "string", "pattern": "^(High|Medium|Low) "},
+    "explanation": {"type": "string", "minLength": 20},
+    "posting": {
+      "type": "object",
+      "required": ["source_url", "title", "company", "description", "emails", "phones", "links", "retrieved_at", "truncated"],
+      "properties": {
+        "source_url": {"type": "string"},
+        "title": {"type": "string"},
+        "company": {"type": "string"},
+        "location": {"type": "string"},
+        "salary": {"type": "string"},
+        "description": {"type": "string"},
+        "date_posted": {"type": "string"},
+        "company_website": {"type": "string"},
+        "emails": {"type": "array", "items": {"type": "string"}},
+        "phones": {"type": "array", "items": {"type": "string"}},
+        "links": {"type": "array", "items": {"type": "string"}},
+        "retrieved_at": {"type": "string"},
+        "truncated": {"type": "boolean"}
+      }
+    },
+    "findings": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["indicator_id", "title", "category", "weight", "evidence", "sources"],
+        "additionalProperties": false,
+        "properties": {
+          "indicator_id": {"type": "string", "pattern": "^[a-z_]+$"},
+          "title": {"type": "string"},
+          "category": {"type": "string"},
+          "weight": {"type": "number"},
+          "evidence": {"type": "string"},
+          "sources": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/source"}}
+        }
+      }
+    },
+    "contributions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["indicator_id", "title", "log_odds"],
+        "properties": {
+          "indicator_id": {"type": "string"},
+          "title": {"type": "string"},
+          "log_odds": {"type": "number"}
+        }
+      }
+    },
+    "osint": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["provider", "target", "status", "summary", "data", "source"],
+        "properties": {
+          "provider": {"type": "string"},
+          "target": {"type": "string"},
+          "status": {"enum": ["ok", "unavailable", "skipped", "not_applicable"]},
+          "summary": {"type": "string"},
+          "data": {"type": "object"},
+          "source": {"oneOf": [{"type": "null"}, {"$ref": "#/$defs/source"}]}
+        }
+      }
+    },
+    "methodology": {"type": "string"},
+    "disclaimer": {"type": "string", "minLength": 50}
+  }
+}

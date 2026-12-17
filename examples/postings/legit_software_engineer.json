@@ -1,0 +1,13 @@
+{
+  "label": "legitimate",
+  "source_url": "https://www.indeed.com/viewjob?jk=0000000000000004",
+  "title": "Software Engineer II, Payments Platform",
+  "company": "Northwind Analytics Inc.",
+  "location": "Austin, TX (Hybrid)",
+  "salary": "$128,000 - $152,000 per year",
+  "description": "Northwind Analytics builds forecasting software for regional retailers. As a Software Engineer II on the Payments Platform team you will design and maintain services that reconcile card transactions, improve test coverage, and take part in an on-call rotation (one week in eight). Requirements: 3+ years of professional experience with Python or Go, familiarity with PostgreSQL, and experience operating services in production. Our process: a 30-minute recruiter call, a technical interview with two engineers, and a final conversation with the hiring manager. Benefits include medical, dental and vision insurance, a 401(k) match and 20 days of paid leave. Questions about accommodations can be sent to recruiting@northwind-analytics.example.",
+  "emails": [
+    "recruiting@northwind-analytics.example"
+  ],
+  "company_website": "https://www.northwind-analytics.example"
+}
