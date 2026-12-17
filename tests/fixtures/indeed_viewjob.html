@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Remote Payroll Assistant - Example Corp - Indeed.com</title>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org/",
+  "@graph": [
+    {"@type": "WebPage", "name": "ignored"},
+    {
+      "@type": "JobPosting",
+      "title": "Remote Payroll Assistant",
+      "datePosted": "2026-12-01",
+      "description": "<p>Process payments for our clients.</p><p>You will receive a cheque and <b>mobile deposit the check</b>, then send the remaining balance to our vendor.</p><ul><li>Contact: payroll@example-corp-jobs.example</li></ul>",
+      "hiringOrganization": {"@type": "Organization", "name": "Example Corp", "sameAs": "https://example-corp.example"},
+      "jobLocation": {"@type": "Place", "address": {"@type": "PostalAddress", "addressLocality": "Denver", "addressRegion": "CO", "addressCountry": "US"}},
+      "baseSalary": {"@type": "MonetaryAmount", "currency": "USD", "value": {"@type": "QuantitativeValue", "minValue": 25, "maxValue": 30, "unitText": "HOUR"}}
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<h1>Remote Payroll Assistant</h1>
+<div id="jobDescriptionText"><p>Visible text that should be ignored because JSON-LD exists.</p></div>
+<a href="https://www.indeed.com/cmp/example">company page on board</a>
+<a href="https://apply.example-corp-jobs.example/form">Apply</a>
+</body>
+</html>

@@ -1,0 +1,13 @@
+{
+  "label": "scam",
+  "source_url": "https://www.indeed.com/viewjob?jk=0000000000000002",
+  "title": "Personal Assistant (Part-Time)",
+  "company": "Horizon Consulting Partners",
+  "location": "Houston, TX",
+  "salary": "$800 per week",
+  "description": "We are seeking a personal assistant to handle errands while our CEO travels. You will receive a check by mail. Mobile deposit the check, keep $400 as your first weekly pay and send the remaining balance to our vendor via Zelle or Bitcoin ATM for office supplies. Text me at 713-555-0199 on WhatsApp for details. Respond within 24 hours.",
+  "emails": [
+    "ceo@horizon-consulting-partners.example"
+  ],
+  "company_website": "https://horizonconsulting.example"
+}
