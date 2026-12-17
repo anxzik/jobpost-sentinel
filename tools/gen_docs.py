@@ -74,21 +74,55 @@ Prior (baseline) log-odds: **{indicators.PRIOR_LOG_ODDS:+.1f}**.
 """
 
 
-def _help(parser: argparse.ArgumentParser) -> str:
-    return parser.format_help().rstrip()
+def _usage_table(parser: argparse.ArgumentParser) -> str:
+    """Options and arguments as a Markdown table.
+
+    Built from the parser's actions rather than ``format_help()``, whose layout
+    differs between Python versions and would make the CI drift check flaky.
+    """
+    rows = ["| Option / argument | Value | Default | Description |", "|---|---|---|---|"]
+    for action in parser._actions:  # pylint: disable=protected-access
+        if isinstance(action, argparse._SubParsersAction):  # pylint: disable=protected-access
+            continue
+        names = ", ".join(f"`{n}`" for n in action.option_strings) or f"`{action.dest}`"
+        takes_value = action.nargs != 0
+        value = ""
+        if takes_value:
+            value = f"`{action.metavar or action.dest.upper()}`"
+            if action.choices:
+                value = " \\| ".join(f"`{c}`" for c in action.choices)
+        default = action.default
+        shown = "" if default in (None, False, [], argparse.SUPPRESS) else f"`{default}`"
+        description = (action.help or "").replace("|", "\\|")
+        rows.append(f"| {names} | {value} | {shown} | {description} |")
+    return "\n".join(rows)
 
 
 def cli_reference_page() -> str:
-    """Markdown for every command's --help output."""
+    """Markdown reference for every command, generated from the argparse definitions."""
     parser = cli.build_parser()
-    sections = [
-        f"{BANNER}\n\n# CLI Reference\n\n## jobpost-sentinel\n\n```text\n{_help(parser)}\n```"
-    ]
     subparsers = next(
-        a for a in parser._actions if isinstance(a, argparse._SubParsersAction)  # noqa: SLF001
-    )  # pylint: disable=protected-access
+        a
+        for a in parser._actions  # pylint: disable=protected-access
+        if isinstance(a, argparse._SubParsersAction)  # pylint: disable=protected-access
+    )
+    commands = "\n".join(
+        f"| `{c.dest}` | {c.help} |"
+        for c in subparsers._choices_actions  # pylint: disable=protected-access
+    )
+    sections = [
+        f"{BANNER}\n\n# CLI Reference\n\n{parser.description}\n\n"
+        f"```text\njobpost-sentinel [--version] <command> [options]\n```\n\n"
+        f"| Command | Purpose |\n|---|---|\n{commands}\n\n"
+        f"## Global options\n\n{_usage_table(parser)}"
+    ]
     for name, sub in subparsers.choices.items():
-        sections.append(f"## jobpost-sentinel {name}\n\n```text\n{_help(sub)}\n```")
+        intro = sub.description or ""
+        sections.append(
+            f"## jobpost-sentinel {name}\n\n{intro}\n\n{_usage_table(sub)}".replace(
+                "\n\n\n", "\n\n"
+            )
+        )
     return "\n\n".join(sections) + "\n"
 
 

@@ -2,99 +2,73 @@
 
 # CLI Reference
 
-## jobpost-sentinel
+Score job postings for fraud using text analysis and OSINT, and write sourced reports for manual submission to Indeed.
 
 ```text
-usage: jobpost-sentinel [-h] [--version] {analyze,crawl,indicators,cache} ...
-
-Score job postings for fraud using text analysis and OSINT, and write sourced reports for manual
-submission to Indeed.
-
-positional arguments:
-  {analyze,crawl,indicators,cache}
-    analyze             analyse postings from files or posting URLs
-    crawl               expand a search-results URL into postings and analyse them
-    indicators          print the indicator registry as a Markdown table
-    cache               manage the local OSINT cache
-
-options:
-  -h, --help            show this help message and exit
-  --version             show program's version number and exit
+jobpost-sentinel [--version] <command> [options]
 ```
+
+| Command | Purpose |
+|---|---|
+| `analyze` | analyse postings from files or posting URLs |
+| `crawl` | expand a search-results URL into postings and analyse them |
+| `indicators` | print the indicator registry as a Markdown table |
+| `cache` | manage the local OSINT cache |
+
+## Global options
+
+| Option / argument | Value | Default | Description |
+|---|---|---|---|
+| `-h`, `--help` |  |  | show this help message and exit |
+| `--version` |  |  | show program's version number and exit |
 
 ## jobpost-sentinel analyze
 
-```text
-usage: jobpost-sentinel analyze [-h] [--input INPUT] [--url URL] [--out OUT] [--format FORMAT]
-                                [--threshold THRESHOLD] [--force-submission-packet] [--offline]
-                                [--delay DELAY] [--cache-ttl CACHE_TTL] [-v]
-
 Analyse one or more postings given as local files (.json, .jsonl, .html) or posting URLs.
 
-options:
-  -h, --help            show this help message and exit
-  --input, -i INPUT     local posting file; repeatable
-  --url, -u URL         posting URL to fetch (robots.txt is respected); repeatable
-  --out OUT             output directory (default: reports)
-  --format FORMAT       comma-separated report formats: md,json,html or 'all' (default: all)
-  --threshold THRESHOLD
-                        write submission.txt when the score is at least this (default: 60)
-  --force-submission-packet
-                        write submission.txt regardless of score
-  --offline             no network access: text and offline contact analysis only
-  --delay DELAY         minimum seconds between requests to the same host (default: 5)
-  --cache-ttl CACHE_TTL
-                        seconds to reuse cached OSINT answers (default: 604800)
-  -v, --verbose         more logging (-v info, -vv debug)
-```
+| Option / argument | Value | Default | Description |
+|---|---|---|---|
+| `-h`, `--help` |  |  | show this help message and exit |
+| `--input`, `-i` | `INPUT` |  | local posting file; repeatable |
+| `--url`, `-u` | `URL` |  | posting URL to fetch (robots.txt is respected); repeatable |
+| `--out` | `OUT` | `reports` | output directory (default: reports) |
+| `--format` | `FORMAT` | `all` | comma-separated report formats: md,json,html or 'all' (default: all) |
+| `--threshold` | `THRESHOLD` | `60` | write submission.txt when the score is at least this (default: 60) |
+| `--force-submission-packet` |  |  | write submission.txt regardless of score |
+| `--offline` |  |  | no network access: text and offline contact analysis only |
+| `--delay` | `DELAY` | `5.0` | minimum seconds between requests to the same host (default: 5) |
+| `--cache-ttl` | `CACHE_TTL` | `604800` | seconds to reuse cached OSINT answers (default: 604800) |
+| `-v`, `--verbose` |  |  | more logging (-v info, -vv debug) |
 
 ## jobpost-sentinel crawl
 
-```text
-usage: jobpost-sentinel crawl [-h] [--max MAX] [--out OUT] [--format FORMAT]
-                              [--threshold THRESHOLD] [--force-submission-packet] [--offline]
-                              [--delay DELAY] [--cache-ttl CACHE_TTL] [-v]
-                              search_url
+Fetch a search results page (only if robots.txt allows it), then fetch and analyse each listed posting.
 
-Fetch a search results page (only if robots.txt allows it), then fetch and analyse each listed
-posting.
-
-positional arguments:
-  search_url            search results URL
-
-options:
-  -h, --help            show this help message and exit
-  --max MAX             maximum postings (default: 10)
-  --out OUT             output directory (default: reports)
-  --format FORMAT       comma-separated report formats: md,json,html or 'all' (default: all)
-  --threshold THRESHOLD
-                        write submission.txt when the score is at least this (default: 60)
-  --force-submission-packet
-                        write submission.txt regardless of score
-  --offline             no network access: text and offline contact analysis only
-  --delay DELAY         minimum seconds between requests to the same host (default: 5)
-  --cache-ttl CACHE_TTL
-                        seconds to reuse cached OSINT answers (default: 604800)
-  -v, --verbose         more logging (-v info, -vv debug)
-```
+| Option / argument | Value | Default | Description |
+|---|---|---|---|
+| `-h`, `--help` |  |  | show this help message and exit |
+| `search_url` | `SEARCH_URL` |  | search results URL |
+| `--max` | `MAX` | `10` | maximum postings (default: 10) |
+| `--out` | `OUT` | `reports` | output directory (default: reports) |
+| `--format` | `FORMAT` | `all` | comma-separated report formats: md,json,html or 'all' (default: all) |
+| `--threshold` | `THRESHOLD` | `60` | write submission.txt when the score is at least this (default: 60) |
+| `--force-submission-packet` |  |  | write submission.txt regardless of score |
+| `--offline` |  |  | no network access: text and offline contact analysis only |
+| `--delay` | `DELAY` | `5.0` | minimum seconds between requests to the same host (default: 5) |
+| `--cache-ttl` | `CACHE_TTL` | `604800` | seconds to reuse cached OSINT answers (default: 604800) |
+| `-v`, `--verbose` |  |  | more logging (-v info, -vv debug) |
 
 ## jobpost-sentinel indicators
 
-```text
-usage: jobpost-sentinel indicators [-h]
 
-options:
-  -h, --help  show this help message and exit
-```
+| Option / argument | Value | Default | Description |
+|---|---|---|---|
+| `-h`, `--help` |  |  | show this help message and exit |
 
 ## jobpost-sentinel cache
 
-```text
-usage: jobpost-sentinel cache [-h] {purge,path}
 
-positional arguments:
-  {purge,path}  purge the cache or show its path
-
-options:
-  -h, --help    show this help message and exit
-```
+| Option / argument | Value | Default | Description |
+|---|---|---|---|
+| `-h`, `--help` |  |  | show this help message and exit |
+| `action` | `purge` \| `path` |  | purge the cache or show its path |
