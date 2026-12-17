@@ -12,7 +12,7 @@
 ## From source (recommended while the project is pre-1.0)
 
 ```bash
-git clone https://gitlab.com/REPLACE_ME/jobpost-sentinel.git
+git clone https://git.architsec.com/Anxzik/jobpost-sentinel.git
 cd jobpost-sentinel
 python3 -m venv .venv
 . .venv/bin/activate

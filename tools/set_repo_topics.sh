@@ -6,7 +6,7 @@ set -euo pipefail
 
 GITLAB_PROJECT="${1:?gitlab project path}"
 GITHUB_REPO="${2:-}"
-GITLAB_HOST="${GITLAB_HOST:-gitlab.com}"
+GITLAB_HOST="${GITLAB_HOST:-git.architsec.com}"
 TOPICS="cybersecurity,osint,fraud-detection,job-scam,scam-detection,threat-intelligence,trust-and-safety,security-tools,python"
 DESCRIPTION="Detects fraudulent job postings with text analysis and OSINT, and writes scored (0-100), sourced evidence reports for manual submission to job boards."
 : "${GITLAB_TOKEN:?set GITLAB_TOKEN}"

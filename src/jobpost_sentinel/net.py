@@ -25,7 +25,7 @@ from . import __version__
 log = logging.getLogger(__name__)
 
 DEFAULT_USER_AGENT = (
-    f"JobPostSentinel/{__version__} (+https://gitlab.com/REPLACE_ME/jobpost-sentinel; "
+    f"JobPostSentinel/{__version__} (+https://git.architsec.com/Anxzik/jobpost-sentinel; "
     "fraud-research crawler; respects robots.txt)"
 )
 BLOCK_MARKERS = (

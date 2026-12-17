@@ -10,8 +10,8 @@ sourced evidence reports for job-board trust-and-safety teams.**
 ![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-blue.svg)
 ![Spec Kit](https://img.shields.io/badge/SDLC-GitHub%20Spec%20Kit-6f42c1.svg)
 
-> GitLab is the source of truth; the GitHub repository is a read-only mirror.
-> Please open issues and merge requests on GitLab.
+> **Source of truth:** <https://git.architsec.com/Anxzik/jobpost-sentinel> (GitLab).
+> The GitHub repository is a read-only mirror. Please open issues and merge requests on GitLab.
 
 ## What it does
 

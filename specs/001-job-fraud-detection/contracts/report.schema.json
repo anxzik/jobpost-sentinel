@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://gitlab.com/REPLACE_ME/jobpost-sentinel/-/raw/main/specs/001-job-fraud-detection/contracts/report.schema.json",
+  "$id": "https://git.architsec.com/Anxzik/jobpost-sentinel/-/raw/main/specs/001-job-fraud-detection/contracts/report.schema.json",
   "title": "JobPost Sentinel report",
   "description": "Contract for report.json (FR-007). Breaking changes require a new schema_version.",
   "type": "object",

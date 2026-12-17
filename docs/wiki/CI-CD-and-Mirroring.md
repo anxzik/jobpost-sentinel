@@ -2,7 +2,7 @@
 
 # CI/CD and Mirroring
 
-**GitLab is the source of truth.** All merge requests, issues and CI happen on
+**GitLab ([git.architsec.com/Anxzik/jobpost-sentinel](https://git.architsec.com/Anxzik/jobpost-sentinel)) is the source of truth.** All merge requests, issues and CI happen on
 GitLab. GitHub holds a **read-only public mirror** that GitLab pushes to
 automatically, so the project is discoverable in GitHub's cybersecurity topics.
 

@@ -59,8 +59,8 @@ description: "Task list for 001-job-fraud-detection"
 - [x] T025 [P] Wiki pages in `docs/wiki/` (hand-written with doc-meta, plus generated)
 - [x] T026 [P] `.gitlab-ci.yml`, `.github/workflows/{ci,wiki}.yml`, `tools/sync_wiki.sh`, `tools/setup_mirror.sh`, `tools/set_repo_topics.sh`
 - [x] T027 [P] README, CONTRIBUTING, SECURITY, CODE_OF_CONDUCT, CHANGELOG, LICENSE (Apache-2.0), templates, CODEOWNERS
-- [ ] T028 Create the GitLab project, push, enable push mirror to GitHub, set topics, add `WIKI_PUSH_TOKEN`, create the weekly schedule (needs maintainer credentials)
-- [ ] T029 Replace the `REPLACE_ME` placeholders (project URLs in `pyproject.toml`, `net.py` User-Agent, docs) once the GitLab path is final
+- [ ] T028 (in progress: GitLab project created on git.architsec.com; GitHub mirror pending) Create the GitLab project, push, enable push mirror to GitHub, set topics, add `WIKI_PUSH_TOKEN`, create the weekly schedule (needs maintainer credentials)
+- [x] T029 Replace the project URL placeholders with `git.architsec.com/Anxzik/jobpost-sentinel`
 
 ## Dependencies & Execution Order
 

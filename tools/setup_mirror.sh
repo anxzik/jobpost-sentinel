@@ -10,7 +10,7 @@ set -euo pipefail
 
 GITLAB_PROJECT="${1:?gitlab project path, e.g. my-group/jobpost-sentinel}"
 GITHUB_REPO="${2:?github owner/repo, e.g. my-org/jobpost-sentinel}"
-GITLAB_HOST="${GITLAB_HOST:-gitlab.com}"
+GITLAB_HOST="${GITLAB_HOST:-git.architsec.com}"
 : "${GITLAB_TOKEN:?set GITLAB_TOKEN}"
 : "${GITHUB_TOKEN:?set GITHUB_TOKEN}"
 

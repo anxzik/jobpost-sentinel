@@ -42,9 +42,9 @@ dev = [
 jobpost-sentinel = "jobpost_sentinel.cli:main"
 
 [project.urls]
-Homepage = "https://gitlab.com/REPLACE_ME/jobpost-sentinel"
-Documentation = "https://gitlab.com/REPLACE_ME/jobpost-sentinel/-/wikis/home"
-Issues = "https://gitlab.com/REPLACE_ME/jobpost-sentinel/-/issues"
+Homepage = "https://git.architsec.com/Anxzik/jobpost-sentinel"
+Documentation = "https://git.architsec.com/Anxzik/jobpost-sentinel/-/wikis/home"
+Issues = "https://git.architsec.com/Anxzik/jobpost-sentinel/-/issues"
 
 [tool.setuptools.packages.find]
 where = ["src"]
