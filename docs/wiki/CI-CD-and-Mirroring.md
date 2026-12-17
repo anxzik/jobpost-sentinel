@@ -18,6 +18,10 @@ flowchart LR
 
 ## GitLab pipeline (`.gitlab-ci.yml`)
 
+**Runners:** every job inherits `default: tags: [k3s, docker]`, because the
+git.architsec.com shared runner (`k3s-in-cluster-kubernetes-executor`) only runs
+tagged jobs. On another GitLab instance, change these tags to match its runners.
+
 | Stage | Job | Runs on | Purpose |
 |---|---|---|---|
 | lint | `lint` | MRs, main | black, flake8, pylint ≥ 9.0 |
