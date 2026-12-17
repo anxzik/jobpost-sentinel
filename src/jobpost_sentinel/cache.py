@@ -39,7 +39,7 @@ class Cache:
     def get(self, key: str) -> Any | None:
         """Return the cached value, or None when missing or expired."""
         row = self._db.execute("SELECT value, stored FROM cache WHERE key = ?", (key,)).fetchone()
-        if row is None or (self.ttl >= 0 and time.time() - row[1] > self.ttl):
+        if row is None or 0 <= self.ttl < time.time() - row[1]:
             return None
         return json.loads(row[0])
 

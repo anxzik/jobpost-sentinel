@@ -1,0 +1,8 @@
+# Changes to these paths need approval from the listed owners.
+# Replace @maintainers with your GitLab group, e.g. @my-group/jobpost-sentinel-maintainers
+*                         @maintainers
+/src/jobpost_sentinel/indicators.py   @maintainers
+/docs/                    @maintainers
+/specs/                   @maintainers
+/.specify/memory/         @maintainers
+/.gitlab-ci.yml           @maintainers
